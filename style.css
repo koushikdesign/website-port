@@ -846,7 +846,7 @@ header {
 ======================================== */
 :root {
     /* Colors */
-    --color-bg: #efefef;
+    --color-bg: #fff;
     --color-text: #111;
     --color-muted: #999;
     --color-blue: #0909d6;
