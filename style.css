@@ -43,7 +43,7 @@ body {
 ======================================== */
 
 .container {
-    padding: 0.75rem var(--space-sm);
+    padding: 0.375rem var(--space-sm) 0.75rem;
 }
 
 .india-clock {
@@ -65,7 +65,7 @@ body {
 
 .site-top {
     position: sticky;
-    top: var(--space-sm);
+    top: 0.375rem;
     z-index: 100;
 
     background: var(--color-bg);
@@ -77,7 +77,7 @@ body {
     bottom: 100%;
     left: calc(-1 * var(--space-sm));
     right: calc(-1 * var(--space-sm));
-    height: var(--space-sm);
+    height: 0.375rem;
     background: var(--color-bg);
 }
 
@@ -91,9 +91,9 @@ header {
     align-items: center;
 
     margin: 0;
-    padding: 0.375rem var(--space-sm);
+    padding: 0.1875rem var(--space-sm) 0.1875rem 0;
 
-    background: var(--color-blue);
+    background: var(--color-bg);
 }
 
 /* ========================================
@@ -108,8 +108,9 @@ header {
     justify-content: center;
 
     text-decoration: none;
-    color: var(--color-header-text);
+    color: #000;
     font-family: var(--font-light);
+    font-variation-settings: "wght" 400;
 
     text-align: left;
     width: auto;
@@ -129,7 +130,7 @@ header {
 
 .identity h1 {
     font-size: var(--fs-name);
-    line-height: 1.75;
+    line-height: 1.25;
     font-weight: var(--fw-name);
 }
 
@@ -139,7 +140,7 @@ header {
     font-size: var(--fs-role);
     line-height: 0.5;
     font-weight: var(--fw-role);
-    color: var(--color-header-text);
+    color: #000;
 }
 
 /* ========================================
@@ -147,50 +148,30 @@ header {
 ======================================== */
 
 .primary-nav a {
-    position: relative;
-
     width: max-content;
     justify-self: center;
 
     text-align: center;
     text-decoration: none;
 
-    color: var(--color-header-text);
+    color: #000;
     font-family: var(--font-light);
+    font-variation-settings: "wght" 400;
 
     font-size: var(--fs-nav);
-    line-height: 1;
+    line-height: 1.25;
     font-weight: var(--fw-nav);
 
     transition: color 0.2s ease;
 }
 
-.primary-nav a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 50%;
-    bottom: -0.3rem;
-
-    width: 110%;
-    height: 0.0625rem;
-
-    background: var(--color-header-text);
-
-    transform: translateX(-50%) scaleX(0);
-
-    transition: transform 0.2s ease;
+.primary-nav a:last-child {
+    justify-self: end;
 }
 
 .primary-nav a:hover,
 .primary-nav a.active-page {
-    color: var(--color-header-text);
-}
-
-.primary-nav a:hover::after,
-.primary-nav a.active-page::after {
-    transform: translateX(-50%) scaleX(1);
+    color: var(--color-blue);
 }
 
 /* ========================================
@@ -198,7 +179,7 @@ header {
 ======================================== */
 
 .divider-group {
-    margin-top: var(--space-sm);
+    margin-top: 0.375rem;
 
     height: 0.0625rem;
 }
@@ -312,9 +293,9 @@ header {
 }
 
 .work-about p {
-    font-size: var(--fs-project-title);
+    font-size: var(--fs-name);
     line-height: 1.6;
-    margin-top: var(--space-sm);
+    margin-top: 0;
 }
 
 .project-info p {
@@ -620,6 +601,10 @@ header {
     font-weight: var(--fw-info-body);
 }
 
+.info-content > p {
+    font-size: var(--fs-name);
+}
+
 .education-section {
     margin-top: 3rem;
     padding: 1.5rem 0;
@@ -631,10 +616,12 @@ header {
 
 .education-section h2 {
     margin-bottom: var(--space-sm);
+    font-size: var(--fs-name);
 }
 
 .education-section p {
     margin-bottom: 0;
+    font-size: var(--fs-name);
     color: var(--color-muted);
 }
 
@@ -669,7 +656,7 @@ header {
 .play-about p {
     margin-top: var(--space-sm);
 
-    font-size: 12px;
+    font-size: var(--fs-name);
     line-height: 1.6;
     font-weight: var(--fw-project-category);
     color: var(--color-muted);
@@ -864,9 +851,9 @@ header {
     /* Font Sizes */
     --fs-body: 12px;
 
-    --fs-name: 12px;
+    --fs-name: 16px;
     --fs-role: 12px;
-    --fs-nav: 12px;
+    --fs-nav: 16px;
 
     --fs-project-title: 12px;
     --fs-project-category: 12px;
@@ -887,7 +874,7 @@ header {
     --fw-body: 400;
 
     --fw-name: 400;
-    --fw-role: 400;
+    --fw-role: 500;
     --fw-nav: 400;
 
     --fw-project-title: 400;
