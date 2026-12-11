@@ -704,13 +704,72 @@ header {
 
 .play-video {
     position: relative;
+    display: block;
     width: 100%;
     margin-bottom: var(--space-sm);
     break-inside: avoid;
     overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: zoom-in;
+}
+
+.play-video:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
 }
 
 .play-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+.play-video-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: calc(100vw - 2rem);
+    max-height: 90vh;
+    padding: 2.5rem 0 0;
+    border: 0;
+    background: var(--color-bg);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+}
+
+.play-video-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.play-video-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 2.5rem;
+    padding: 0 var(--space-sm);
+    border: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.play-video-close:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: -2px;
+}
+
+.play-video-dialog-frame {
+    position: relative;
+    max-width: 100%;
+    background: #000;
+}
+
+.play-video-dialog-frame iframe {
     position: absolute;
     inset: 0;
     width: 100%;
