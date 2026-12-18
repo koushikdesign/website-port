@@ -322,35 +322,61 @@ header {
     flex-direction: column;
     gap: 0.6rem;
 
-    margin-top: calc(var(--space-sm) * 3);
+    margin-top: var(--space-sm);
 }
 
 .work-about-links a {
-    display: flex;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    align-self: flex-start;
+    padding: 0.2625rem 0.6rem 0.2625rem 0.9375rem;
 
     font-family: var(--font-main);
-    font-size: var(--fs-project-title);
-    line-height: 1;
+    font-size: 12px;
+    line-height: 1.2;
     font-weight: var(--fw-project-title);
     color: var(--color-text);
     text-decoration: none;
 
-    transition: color 0.2s ease;
+    transition: color 0.25s ease;
 }
 
 .work-about-links a::before {
     content: "";
-    display: block;
-    width: 0.65rem;
-    height: 0.65rem;
-    flex: 0 0 0.65rem;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.375rem;
     background: var(--color-blue);
 }
 
-.work-about-links a:hover {
-    color: var(--color-blue);
+.work-about-links a::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 0.375rem;
+    z-index: -1;
+    background: #1dce3a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.work-about-links a:hover,
+.work-about-links a:focus-visible {
+    color: #fff;
+}
+
+.work-about-links a:hover::after,
+.work-about-links a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-about-links a,
+    .work-about-links a::after {
+        transition: none;
+    }
 }
 
 .project-title-link:hover {
@@ -748,12 +774,12 @@ header {
     position: fixed;
     inset: 0;
     margin: auto;
-    max-width: calc(100vw - 2rem);
+    max-width: calc(100vw - 3rem);
     max-height: 90vh;
     padding: 2.5rem 0 0;
     border: 0;
-    background: var(--color-bg);
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+    overflow: visible;
+    background: transparent;
 }
 
 .play-video-dialog::backdrop {
@@ -763,13 +789,14 @@ header {
 .play-video-close {
     position: absolute;
     top: 0;
-    right: 0;
+    right: -0.5rem;
     height: 2.5rem;
     padding: 0 var(--space-sm);
     border: 0;
-    background: var(--color-bg);
-    color: var(--color-text);
+    background: #1dce3a;
+    color: #fff;
     font: inherit;
+    font-size: 1rem;
     cursor: pointer;
 }
 
@@ -782,6 +809,24 @@ header {
     position: relative;
     max-width: 100%;
     background: #000;
+}
+
+.play-video-dialog-frame::before,
+.play-video-dialog-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0.5rem;
+    background: #1dce3a;
+}
+
+.play-video-dialog-frame::before {
+    left: -0.5rem;
+}
+
+.play-video-dialog-frame::after {
+    right: -0.5rem;
 }
 
 .play-video-dialog-frame iframe {
